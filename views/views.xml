@@ -1,0 +1,172 @@
+<odoo>
+	<data>
+		<record id="teacher_action" model="ir.actions.act_window">
+			<field name="name">Teachers</field>
+			<field name="res_model">hr.employee</field>
+			<field name="view_mode">kanban,tree,activity,form</field>
+		</record>
+
+		<record id="student_action" model="ir.actions.act_window">
+			<field name="name">Students</field>
+			<field name="res_model">school.student</field>
+			<field name="view_mode">tree,graph,calendar,pivot,form</field>
+		</record>
+
+		<!-- Tree or list view -->
+		<record id="student_tree" model="ir.ui.view">
+			<field name="name">school.student.tree</field>
+			<field name="model">school.student</field>
+			<field name="arch" type="xml">
+				<tree>
+					<field name="name"/>
+					<field name="number"/>
+					<field name="phone"/>
+					<field name="register_date"/>
+					<field name="fees"/>
+				</tree>
+			</field>
+		</record>
+
+		<!-- search view -->
+		<record id="student_search" model="ir.ui.view">
+			<field name="name">school.student.search</field>
+			<field name="model">school.student</field>
+			<field name="arch" type="xml">
+				<search>
+					<field name="name"/>
+					<field name="number"/>
+					<field name="phone"/>
+					<field name="register_date"/>
+					<field name="fees"/>
+				</search>
+			</field>
+		</record>
+
+		<!-- graph view -->
+		<record id="student_graph" model="ir.ui.view">
+			<field name="name">school.student.graph</field>
+			<field name="model">school.student</field>
+			<field name="arch" type="xml">
+				<graph>
+					<field name="name"/>
+					<field name="fees"/>
+				</graph>
+			</field>
+		</record>
+
+		<!-- calendar view -->
+		<record id="student_calendar" model="ir.ui.view">
+			<field name="name">school.student.calendar</field>
+			<field name="model">school.student</field>
+			<field name="arch" type="xml">
+				<calendar date_start="register_date">
+					<field name="name"/>
+					<field name="fees"/>
+				</calendar>
+			</field>
+		</record>
+
+		<!-- pivot view -->
+		<record id="student_pivot" model="ir.ui.view">
+			<field name="name">school.student.pivot</field>
+			<field name="model">school.student</field>
+			<field name="arch" type="xml">
+				<pivot>
+					<field name="name"/>
+					<field name="fees"/>
+					<field name="number"/>
+				</pivot>
+			</field>
+		</record>
+
+		<!-- form view -->
+		<record id="student_form" model="ir.ui.view">
+			<field name="name">school.student.form</field>
+			<field name="model">school.student</field>
+			<field name="arch" type="xml">
+				<form>
+					<header>
+						<button name="register" type="object" string="Register" class="btn-primary" groups="school.reg_group"/>
+						<button name="graduate" type="object" string="Graduate" class="btn-primary" groups="school.sup_group"/>
+						<field name="state" widget="statusbar" statusbar_visible="Draft,Study,Graduate"/>
+					</header>
+					<sheet>
+						<field name="image" widget="image" class="oe_avatar"/>
+						<group>
+							<group>
+								<field name="name"/>
+								<field name="phone"/>
+								<field name="number"/>
+							</group>
+							<group>
+								<field name="state"/>
+								<field name="fees"/>
+								<field name="classroom"/>
+								<field name="register_date" groups="school.reg_group"/>
+							</group>
+						</group>
+						<notebook>
+							<page string="Description">
+								<field name="desc"/>
+							</page>
+							<page string="Subjects" groups="school.sup_group">
+								<field name="subjects"/>
+							</page>
+							<page>
+								<group>
+									<field name="cv"/>
+									<field name="birthdate"/>
+									<!-- <field name="age"/> -->
+									<!-- <field name="age2"/> -->
+									<field name="paid"/>
+								</group>
+							</page>
+						</notebook>
+					</sheet>
+				</form>
+			</field>
+		</record>
+
+		<record id="teacher_from_inherit" model="ir.ui.view">
+			<field name="name">hr.employee.form.inherit</field>
+			<field name="model">hr.employee</field>
+			<field name="inherit_id" ref="hr.view_employee_form"/>
+			<field name="arch" type="xml">
+				<!-- after before replace ##field_id -->
+				<field name="coach_id" position="after">
+					<field name="supervisor_room"/>
+					<field name="subjects"/>
+				</field>
+				<!-- attribute required readonly invisible -->
+				<field name="department_id" position="attributes">
+					<attribute name="required">True</attribute>
+					<!-- <attribute name="readonly">True</attribute> -->
+					<!-- <attribute name="invisible">True</attribute> -->
+				</field>
+				<!-- inside ##xpath -->
+				<xpath expr="//form/sheet/notebook" position="inside">
+					<page string="School">
+						<group>
+							<field name="supervisor_room"/>
+							<field name="subjects"/>
+						</group>
+					</page>
+				</xpath>
+			</field>
+		</record>
+
+		<menuitem
+			id="root_menu"
+			name="School"/>
+		<menuitem
+			id="teacher_menu"
+			name="Teacher"
+			action="teacher_action"
+			parent="root_menu"/>
+		<menuitem
+			id="student_menu"
+			name="Student"
+			action="student_action"
+			parent="root_menu"/>
+	</data>
+</odoo>

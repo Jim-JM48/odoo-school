@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_student_reg,Student Reg,model_school_student,school.reg_group,1,1,1,0
+access_subject_reg,Subject Reg,model_school_subject,school.reg_group,1,0,0,0
+access_classroom_reg,Classroom Reg,model_school_classroom,school.reg_group,1,0,0,0
+
+access_student_sup,Student Sup,model_school_student,school.sup_group,1,1,1,1
+access_subject_sup,Subject Sup,model_school_subject,school.sup_group,1,1,1,0
+access_classroom_sup,Classroom Sup,model_school_classroom,school.sup_group,1,1,1,0

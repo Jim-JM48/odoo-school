@@ -1,0 +1,30 @@
+<odoo>
+	<data>
+		<report
+			id="student_report"
+			name="school.student_report_temp"
+			model="school.student"
+			string="Student Report"
+			report_type="qweb-pdf"/>
+
+			<!-- menu="False" -->
+			<!-- peper_formate="" -->
+
+		<template id="student_report_temp">
+			<t t-call="web.html_container">
+				<t t-call="web.external_layout">
+					<!-- <t t-foreach="" t-as="student">
+						<div class="page">
+						</div>
+					</t> -->
+					<div class="page">
+						<t t-foreach="docs" t-as="student">
+							<h1 t-field="student.name"/>
+						</t>
+					</div>
+				</t>
+			</t>
+		</template>
+	</data>
+
+</odoo>
